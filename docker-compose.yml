@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  mini-crm:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./crm.db:/app/crm.db
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./crm.db
+    restart: unless-stopped
